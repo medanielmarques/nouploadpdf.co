@@ -193,36 +193,38 @@ function ProblemSection() {
     {
       icon: UploadSimple,
       title: "You upload sensitive contracts to random websites",
-      description:
-        "Every time you use an online PDF tool, your files pass through someone else's server. NDAs, tax docs, client work - all in someone else's hands.",
+      description: "Online PDF tools send your files to someone else's server.",
     },
     {
       icon: Clock,
       title: "You waste time fighting slow, bloated tools",
       description:
-        "Upload, wait, download, repeat. Online tools throttle you, hit you with file limits, and force you through 4 steps for a 2-second job.",
+        "Slow uploads, annoying file limits, and extra steps waste your time.",
     },
     {
       icon: CloudSlash,
       title: "You pay monthly for something that should be simple",
-      description:
-        "Subscriptions for merging PDFs? $12/month for basic operations you do a few times a week? That math never made sense.",
+      description: "Why pay monthly for basic PDF tasks you rarely use?",
     },
   ]
 
   return (
     <section className="relative border-border border-t py-24 md:py-32">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="mx-auto max-w-2xl">
-          <p className="mb-3 font-mono text-[11px] text-accent uppercase tracking-widest">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="mb-3 font-bold font-mono text-accent text-xs uppercase tracking-widest">
             The problem
           </p>
           <h2 className="mb-4 font-bold text-2xl tracking-tight md:text-3xl">
             You know this routine too well
           </h2>
-          <p className="mb-14 max-w-md text-muted-foreground leading-relaxed">
+          <p className="mx-auto mb-14 max-w-lg text-muted-foreground leading-relaxed">
             Every online PDF tool asks you to do the one thing you shouldn't
-            have to - upload your files to a stranger's server.
+            have to - upload your files to a{" "}
+            <span className="font-semibold text-accent">
+              stranger&apos;s server
+            </span>
+            .
           </p>
         </div>
 
@@ -254,8 +256,8 @@ function ProblemSection() {
         </div>
 
         <div className="mt-14 text-center">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-            <span className="inline-block size-1.5 animate-pulse-soft rounded-full bg-accent" />
+          <p className="inline-flex items-center gap-2 font-bold font-mono text-accent text-xs uppercase tracking-widest underline underline-offset-3">
+            <span className="inline-block size-1.5 rounded-full bg-accent" />
             There's a better way
           </p>
         </div>
@@ -296,7 +298,7 @@ function FeaturesSection() {
     >
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="mb-3 font-mono text-[11px] text-accent uppercase tracking-widest">
+          <p className="mb-3 font-bold font-mono text-accent text-xs uppercase tracking-widest">
             Features
           </p>
           <h2 className="mb-4 font-bold text-2xl tracking-tight md:text-3xl">
@@ -341,7 +343,7 @@ function FeaturesSection() {
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-3 font-mono text-[11px] text-muted-foreground"
+              className="flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-3 font-mono text-[11px] text-muted-foreground"
             >
               <item.icon size={14} className="text-accent" weight="bold" />
               {item.label}
@@ -385,7 +387,7 @@ function _SocialProofSection() {
     <section className="relative border-border border-t py-24 md:py-32">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="mb-3 font-mono text-[11px] text-accent uppercase tracking-widest">
+          <p className="mb-3 font-bold font-mono text-accent text-xs uppercase tracking-widest">
             Testimonials
           </p>
           <h2 className="mb-4 font-bold text-2xl tracking-tight md:text-3xl">
@@ -469,7 +471,7 @@ function HowItWorksSection() {
     >
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="mb-3 font-mono text-[11px] text-accent uppercase tracking-widest">
+          <p className="mb-3 font-bold font-mono text-accent text-xs uppercase tracking-widest">
             How it works
           </p>
           <h2 className="mb-4 font-bold text-2xl tracking-tight md:text-3xl">
@@ -532,7 +534,7 @@ function FAQSection() {
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl">
           <div className="mb-12 text-center">
-            <p className="mb-3 font-mono text-[11px] text-accent uppercase tracking-widest">
+            <p className="mb-3 font-bold font-mono text-accent text-xs uppercase tracking-widest">
               FAQ
             </p>
             <h2 className="font-bold text-2xl tracking-tight md:text-3xl">
@@ -676,7 +678,7 @@ function Footer() {
             href="mailto:hi@danielmarqu.es"
             className="transition-colors hover:text-foreground"
           >
-            Contact
+            Email
           </Link>
           <Link
             href="/terms"
@@ -697,8 +699,17 @@ function Footer() {
             Refunds
           </Link>
         </div>
-        <p className="font-mono text-[10px] text-muted-foreground/50">
-          Built by indie devs who hate uploading PDFs.
+        <p className="font-mono text-muted-foreground text-xs">
+          Built by someone who{" "}
+          <span className="font-semibold text-accent">hates</span> 😤 uploading
+          PDFs.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-6 max-w-5xl border-border border-t pt-6 text-center">
+        <p className="font-mono text-[10px] text-muted-foreground">
+          © 2026 DANIEL MARQUES PINTO CONSULTORIA EM TECNOLOGIA DA INFORMACAO
+          LTDA. All rights reserved.
         </p>
       </div>
     </footer>
