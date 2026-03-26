@@ -625,7 +625,7 @@ function PricingSection() {
 
           <Button
             size="lg"
-            className="h-11 w-full gap-2 bg-accent px-6 text-accent-foreground text-sm shadow-[0_1px_3px_rgba(232,97,60,0.3)] hover:bg-accent/90"
+            className="h-11 w-full gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
           >
             Get lifetime access
             <ArrowRight size={16} weight="bold" />
