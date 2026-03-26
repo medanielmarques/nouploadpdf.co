@@ -96,7 +96,7 @@ function Hero() {
           </Badge>
 
           <h1 className="mb-4 font-bold text-4xl tracking-tight md:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
-            Edit PDFs without uploading
+            Edit PDFs without <span className="text-accent">uploading</span>
           </h1>
 
           <p className="mx-auto mb-8 max-w-sm text-lg text-muted-foreground leading-relaxed">
@@ -499,22 +499,6 @@ function HowItWorksSection() {
               </p>
             </div>
           ))}
-        </div>
-
-        <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-border bg-white p-4">
-          <div className="flex items-center justify-between gap-4 font-mono text-[11px] text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <span className="inline-block size-1.5 rounded-full bg-emerald" />
-              Average processing time: 0.8 seconds
-            </span>
-            <span className="hidden sm:inline">
-              Works with files up to 500MB
-            </span>
-            <span className="flex items-center gap-2">
-              100% offline capable
-              <span className="inline-block size-1.5 rounded-full bg-emerald" />
-            </span>
-          </div>
         </div>
       </div>
     </section>
