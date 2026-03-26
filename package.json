@@ -3,11 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "biome check",
-    "format": "biome format --write"
+    "check:fix": "biome check --write",
+    "dev": "next dev",
+    "start": "next start"
   },
   "dependencies": {
     "next": "16.2.1",
