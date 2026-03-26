@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google"
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import { cn } from "@/lib/utils"
 
-const instrumentSans = Instrument_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-space-grotesk",
   weight: ["400", "500", "600", "700"],
 })
 
@@ -54,7 +54,7 @@ export default function RootLayout({
       className={cn(
         "h-full",
         "antialiased",
-        instrumentSans.variable,
+        spaceGrotesk.variable,
         jetbrainsMono.variable,
       )}
     >

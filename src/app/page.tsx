@@ -1,19 +1,20 @@
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 import {
   ArrowRight,
   CheckCircle,
   Clock,
   CloudSlash,
+  Desktop,
   Files,
   FileX,
   Gear,
   Lightning,
   Lock,
-  MagicWand,
   Scissors,
   ShieldCheck,
-  Star,
   Timer,
   UploadSimple,
+  WifiSlash,
 } from "@phosphor-icons/react/dist/ssr"
 import Link from "next/link"
 import {
@@ -28,40 +29,37 @@ import { Separator } from "@/components/ui/separator"
 
 function Nav() {
   return (
-    <nav className="fixed top-0 right-0 left-0 z-50 border-border/50 border-b bg-background/80 backdrop-blur-xl">
+    <nav className="fixed top-0 right-0 left-0 z-50 border-border/60 border-b bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded bg-accent text-accent-foreground">
-            <FileX size={16} weight="bold" />
+        <div className="flex items-center gap-2.5">
+          <div className="flex size-7 items-center justify-center rounded-lg bg-foreground text-background">
+            <FileX size={15} weight="bold" />
           </div>
           <span className="font-semibold text-sm tracking-tight">
             NoUploadPDF
           </span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5">
           <a
             href="#features"
-            className="hidden text-muted-foreground text-xs transition-colors hover:text-foreground sm:inline"
+            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
             Features
           </a>
           <a
             href="#how-it-works"
-            className="hidden text-muted-foreground text-xs transition-colors hover:text-foreground sm:inline"
+            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
             How it works
           </a>
           <a
             href="#faq"
-            className="hidden text-muted-foreground text-xs transition-colors hover:text-foreground sm:inline"
+            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
             FAQ
           </a>
-          <Button
-            size="sm"
-            className="bg-accent text-accent-foreground hover:bg-accent/90"
-          >
-            Buy Now - $19
+          <Button size="sm" className="h-8 px-3.5 text-xs">
+            Get lifetime access
           </Button>
         </div>
       </div>
@@ -69,47 +67,48 @@ function Nav() {
   )
 }
 
+function ValuePill({
+  icon: Icon,
+  label,
+}: {
+  icon: PhosphorIcon
+  label: string
+}) {
+  return (
+    <div className="flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-2 text-[13px] text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <Icon size={15} weight="bold" className="text-accent" />
+      <span className="font-medium">{label}</span>
+    </div>
+  )
+}
+
 function Hero() {
   return (
-    <section className="noise-bg gradient-blur relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
+    <section className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="relative z-10 mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Badge
             variant="outline"
-            className="mb-6 animate-fade-in border-accent/30 bg-accent/5 font-mono text-[11px] text-accent"
+            className="mb-6 h-6 animate-fade-in gap-1.5 border-accent/25 bg-accent/5 px-3 font-mono text-[11px] text-accent"
           >
             <Lock size={12} weight="bold" />
             Your files never leave your machine
           </Badge>
 
-          <h1
-            className="mb-5 font-bold text-4xl tracking-tight md:text-5xl lg:text-6xl"
-            style={{ animationDelay: "0.1s" }}
-          >
-            PDFs without the{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10 text-accent">upload</span>
-              <span className="absolute right-0 bottom-1 left-0 h-[3px] bg-accent/40" />
-            </span>
+          <h1 className="mb-4 font-bold text-4xl tracking-tight md:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
+            Edit PDFs without uploading
           </h1>
 
-          <p
-            className="mx-auto mb-8 max-w-md text-lg text-muted-foreground leading-relaxed"
-            style={{ animationDelay: "0.2s" }}
-          >
-            Merge, split, and compress PDFs right on your desktop. No cloud. No
-            waiting. No risk.
+          <p className="mx-auto mb-8 max-w-sm text-lg text-muted-foreground leading-relaxed">
+            Merge, split, compress — all locally.
           </p>
 
-          <div
-            className="flex flex-col items-center justify-center gap-3 sm:flex-row"
-            style={{ animationDelay: "0.3s" }}
-          >
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button
               size="lg"
-              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
+              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm shadow-[0_1px_3px_rgba(232,97,60,0.3)] hover:bg-accent/90"
             >
-              Get it for $19
+              Get lifetime access
               <ArrowRight size={16} weight="bold" />
             </Button>
             <Button
@@ -121,28 +120,17 @@ function Hero() {
             </Button>
           </div>
 
-          <div
-            className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] text-muted-foreground"
-            style={{ animationDelay: "0.5s" }}
-          >
-            <span className="flex items-center gap-1.5">
-              <CheckCircle size={14} weight="fill" className="text-emerald" />
-              Privacy-first
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle size={14} weight="fill" className="text-emerald" />
-              macOS, Windows, Linux
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle size={14} weight="fill" className="text-emerald" />
-              One-time payment
-            </span>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
+            <ValuePill icon={CloudSlash} label="No uploads" />
+            <ValuePill icon={Desktop} label="Runs locally" />
+            <ValuePill icon={Lightning} label="One-time payment" />
+            <ValuePill icon={WifiSlash} label="Works offline" />
           </div>
         </div>
 
         <div className="relative mx-auto mt-16 max-w-3xl">
-          <div className="overflow-hidden border border-border bg-card">
-            <div className="flex items-center gap-1.5 border-border border-b px-4 py-2.5">
+          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
+            <div className="flex items-center gap-1.5 border-border border-b bg-[#F7F7F5] px-4 py-2.5">
               <div className="size-2.5 rounded-full bg-[#FF5F57]" />
               <div className="size-2.5 rounded-full bg-[#FEBC2E]" />
               <div className="size-2.5 rounded-full bg-[#28C840]" />
@@ -150,34 +138,43 @@ function Hero() {
                 NoUploadPDF
               </span>
             </div>
-            <div className="grid-pattern relative p-8 md:p-12">
-              <div className="relative z-10 grid grid-cols-3 gap-4">
+            <div className="relative bg-[#FAFAF9] p-8 md:p-10">
+              <div className="grid grid-cols-3 gap-3">
                 <MockFileCard name="contract.pdf" size="2.4 MB" />
                 <MockFileCard name="invoice_q4.pdf" size="1.1 MB" />
                 <MockFileCard name="design_spec.pdf" size="5.7 MB" />
               </div>
-              <div className="relative z-10 mt-6 flex items-center justify-center gap-3">
+              <div className="my-5 flex items-center justify-center gap-3">
                 <div className="h-px flex-1 bg-border" />
-                <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-                  <MagicWand size={14} className="text-accent" />
-                  Merging 3 files...
+                <div className="flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1.5 font-mono text-[11px] text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                  <Lightning size={13} weight="fill" className="text-accent" />
+                  Processing locally...
                 </div>
                 <div className="h-px flex-1 bg-border" />
               </div>
-              <div className="relative z-10 mt-6 flex justify-center">
-                <div className="flex items-center gap-3 border border-accent/30 bg-accent/5 px-4 py-2.5">
-                  <Files size={18} className="text-accent" />
+              <div className="flex justify-center">
+                <div className="flex items-center gap-3 rounded-xl border border-emerald/20 bg-emerald/5 px-5 py-3">
+                  <div className="flex size-8 items-center justify-center rounded-lg bg-emerald/10">
+                    <CheckCircle
+                      size={18}
+                      weight="fill"
+                      className="text-emerald"
+                    />
+                  </div>
                   <div>
-                    <p className="font-medium text-xs">merged_output.pdf</p>
-                    <p className="font-mono text-[10px] text-muted-foreground">
-                      9.2 MB - completed in 0.8s
+                    <p className="font-medium text-sm">merged_output.pdf</p>
+                    <p className="font-mono text-[11px] text-muted-foreground">
+                      9.2 MB · completed in 0.8s
                     </p>
                   </div>
                 </div>
               </div>
+              <p className="mt-5 text-center font-mono text-[10px] text-muted-foreground/60">
+                Runs entirely on your machine — your files never leave your
+                device
+              </p>
             </div>
           </div>
-          <div className="absolute inset-0 -z-10 bg-accent/5 blur-3xl" />
         </div>
       </div>
     </section>
@@ -186,11 +183,11 @@ function Hero() {
 
 function MockFileCard({ name, size }: { name: string; size: string }) {
   return (
-    <div className="border border-border bg-background/80 p-3 backdrop-blur-sm transition-colors hover:border-accent/30">
-      <div className="mb-2 flex size-8 items-center justify-center bg-accent/10">
+    <div className="rounded-xl border border-border bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors hover:border-border/80">
+      <div className="mb-2 flex size-8 items-center justify-center rounded-lg bg-accent/8">
         <Files size={14} className="text-accent" />
       </div>
-      <p className="truncate font-medium text-[11px]">{name}</p>
+      <p className="truncate font-medium text-[12px]">{name}</p>
       <p className="font-mono text-[10px] text-muted-foreground">{size}</p>
     </div>
   )
@@ -202,7 +199,7 @@ function ProblemSection() {
       icon: UploadSimple,
       title: "You upload sensitive contracts to random websites",
       description:
-        "Every time you use an online PDF tool, your files pass through someone else's server. NDAs, tax docs, client work - all in someone else's hands.",
+        "Every time you use an online PDF tool, your files pass through someone else's server. NDAs, tax docs, client work — all in someone else's hands.",
     },
     {
       icon: Clock,
@@ -228,20 +225,20 @@ function ProblemSection() {
           <h2 className="mb-4 font-bold text-2xl tracking-tight md:text-3xl">
             You know this routine too well
           </h2>
-          <p className="mb-12 max-w-md text-muted-foreground text-sm leading-relaxed">
+          <p className="mb-14 max-w-md text-muted-foreground leading-relaxed">
             Every online PDF tool asks you to do the one thing you shouldn't
-            have to - upload your files to a stranger's server.
+            have to — upload your files to a stranger's server.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-2xl gap-1">
+        <div className="mx-auto grid max-w-2xl gap-3">
           {problems.map((problem) => (
             <div
               key={problem.title}
-              className="group relative border border-border bg-card p-6 transition-colors hover:border-accent/20"
+              className="group rounded-xl border border-border bg-white p-6 transition-colors hover:border-border/80"
             >
               <div className="flex gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center bg-accent/10">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent/8">
                   <problem.icon
                     size={20}
                     className="text-accent"
@@ -249,10 +246,10 @@ function ProblemSection() {
                   />
                 </div>
                 <div>
-                  <h3 className="mb-1.5 font-semibold text-sm">
+                  <h3 className="mb-1.5 font-semibold text-[15px]">
                     {problem.title}
                   </h3>
-                  <p className="text-muted-foreground text-xs leading-relaxed">
+                  <p className="text-muted-foreground text-sm leading-relaxed">
                     {problem.description}
                   </p>
                 </div>
@@ -261,9 +258,9 @@ function ProblemSection() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-14 text-center">
           <p className="inline-flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-            <span className="inline-block size-1.5 animate-pulse-soft bg-accent" />
+            <span className="inline-block size-1.5 animate-pulse-soft rounded-full bg-accent" />
             There's a better way
           </p>
         </div>
@@ -310,37 +307,37 @@ function FeaturesSection() {
           <h2 className="mb-4 font-bold text-2xl tracking-tight md:text-3xl">
             Everything happens on your machine
           </h2>
-          <p className="mx-auto max-w-md text-muted-foreground text-sm leading-relaxed">
+          <p className="mx-auto max-w-md text-muted-foreground leading-relaxed">
             Three tools, zero uploads. Fast enough that you'll forget you're
             using a separate app.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-3xl gap-1 md:grid-cols-3">
+        <div className="mx-auto grid max-w-3xl gap-3 md:grid-cols-3">
           {features.map((feature) => (
             <div
               key={feature.name}
-              className="group relative border border-border bg-card p-6 transition-all hover:border-accent/20"
+              className="group rounded-xl border border-border bg-white p-6 transition-all hover:border-border/80 hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
             >
-              <div className="mb-4 flex size-10 items-center justify-center bg-accent/10 transition-colors group-hover:bg-accent/20">
+              <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-accent/8 transition-colors group-hover:bg-accent/12">
                 <feature.icon
                   size={20}
                   className="text-accent"
                   weight="duotone"
                 />
               </div>
-              <h3 className="mb-2 font-semibold text-sm">{feature.name}</h3>
-              <p className="mb-3 text-muted-foreground text-xs leading-relaxed">
+              <h3 className="mb-2 font-semibold text-[15px]">{feature.name}</h3>
+              <p className="mb-3 text-muted-foreground text-sm leading-relaxed">
                 {feature.description}
               </p>
-              <p className="font-mono text-[10px] text-accent/70">
+              <p className="font-mono text-[11px] text-accent/70">
                 {feature.detail}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-1 md:grid-cols-4">
+        <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-2 md:grid-cols-4">
           {[
             { icon: Lock, label: "100% local" },
             { icon: ShieldCheck, label: "Zero data collection" },
@@ -349,7 +346,7 @@ function FeaturesSection() {
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-center gap-2 border border-border bg-card/50 px-4 py-3 font-mono text-[11px] text-muted-foreground"
+              className="flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-3 font-mono text-[11px] text-muted-foreground"
             >
               <item.icon size={14} className="text-accent" weight="bold" />
               {item.label}
@@ -401,32 +398,22 @@ function _SocialProofSection() {
           </h2>
         </div>
 
-        <div className="mx-auto grid max-w-3xl gap-1 md:grid-cols-3">
+        <div className="mx-auto grid max-w-3xl gap-3 md:grid-cols-3">
           {testimonials.map((t) => (
             <div
               key={t.name}
-              className="flex flex-col justify-between border border-border bg-card p-6"
+              className="flex flex-col justify-between rounded-xl border border-border bg-white p-6"
             >
               <div>
-                <div className="mb-4 flex gap-0.5">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <Star
-                      key={`${t.name}-star-${n}`}
-                      size={12}
-                      weight="fill"
-                      className="text-accent"
-                    />
-                  ))}
-                </div>
-                <p className="mb-4 text-xs leading-relaxed">"{t.quote}"</p>
+                <p className="mb-4 text-sm leading-relaxed">"{t.quote}"</p>
               </div>
               <div>
                 <Separator className="mb-4" />
-                <p className="font-medium text-xs">{t.name}</p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="font-medium text-sm">{t.name}</p>
+                <p className="text-[12px] text-muted-foreground">
                   {t.role}, {t.company}
                 </p>
-                <p className="mt-2 font-mono text-[10px] text-accent">
+                <p className="mt-2 font-mono text-[11px] text-accent">
                   {t.metric}
                 </p>
               </div>
@@ -434,7 +421,7 @@ function _SocialProofSection() {
           ))}
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-1">
+        <div className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-3">
           {[
             { number: "2,400+", label: "Users" },
             { number: "180K+", label: "PDFs processed" },
@@ -442,7 +429,7 @@ function _SocialProofSection() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="border border-border bg-card p-6 text-center"
+              className="rounded-xl border border-border bg-white p-6 text-center"
             >
               <p className="font-bold text-2xl tracking-tight md:text-3xl">
                 {stat.number}
@@ -464,7 +451,7 @@ function HowItWorksSection() {
       number: "01",
       title: "Drop your files",
       description:
-        "Drag PDFs into the app. They stay on your disk - nothing gets uploaded anywhere.",
+        "Drag PDFs into the app. They stay on your disk — nothing gets uploaded anywhere.",
     },
     {
       number: "02",
@@ -495,27 +482,29 @@ function HowItWorksSection() {
           </h2>
         </div>
 
-        <div className="mx-auto grid max-w-3xl gap-1 md:grid-cols-3">
+        <div className="mx-auto grid max-w-3xl gap-3 md:grid-cols-3">
           {steps.map((step) => (
             <div
               key={step.number}
-              className="relative border border-border bg-card p-6"
+              className="relative rounded-xl border border-border bg-white p-6"
             >
-              <span className="font-mono text-5xl text-accent leading-none">
+              <span className="font-mono text-4xl text-accent/15 leading-none">
                 {step.number}
               </span>
-              <h3 className="mt-3 mb-2 font-semibold text-sm">{step.title}</h3>
-              <p className="text-muted-foreground text-xs leading-relaxed">
+              <h3 className="mt-3 mb-2 font-semibold text-[15px]">
+                {step.title}
+              </h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 {step.description}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mx-auto mt-8 max-w-3xl border border-border bg-card p-4">
+        <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-border bg-white p-4">
           <div className="flex items-center justify-between gap-4 font-mono text-[11px] text-muted-foreground">
             <span className="flex items-center gap-2">
-              <span className="inline-block size-1.5 bg-emerald" />
+              <span className="inline-block size-1.5 rounded-full bg-emerald" />
               Average processing time: 0.8 seconds
             </span>
             <span className="hidden sm:inline">
@@ -523,7 +512,7 @@ function HowItWorksSection() {
             </span>
             <span className="flex items-center gap-2">
               100% offline capable
-              <span className="inline-block size-1.5 bg-emerald" />
+              <span className="inline-block size-1.5 rounded-full bg-emerald" />
             </span>
           </div>
         </div>
@@ -537,17 +526,17 @@ function FAQSection() {
     {
       question: "Is this right for me if I only edit PDFs occasionally?",
       answer:
-        "Yes. There's no subscription, so you're not paying for months you don't use it. Buy once, use it whenever you need it - whether that's daily or once a month. It's $19 total, forever.",
+        "Yes. There's no subscription, so you're not paying for months you don't use it. Buy once, use it whenever you need it — whether that's daily or once a month. It's $19 total, forever.",
     },
     {
       question: "What if it doesn't work with my files?",
       answer:
-        "Email us with details—we'll help troubleshoot. Because NoUploadPDF is a digital download, our Refund Policy applies: once your license or download access is delivered, purchases generally aren't refundable (see the policy for exceptions that may apply where you live). We still want you to get value from the app, so reach out if something's wrong technically.",
+        "Email us with details — we'll help troubleshoot. Because NoUploadPDF is a digital download, our Refund Policy applies: once your license or download access is delivered, purchases generally aren't refundable (see the policy for exceptions that may apply where you live). We still want you to get value from the app, so reach out if something's wrong technically.",
     },
     {
       question: "How is this different from free online PDF tools?",
       answer:
-        "Free online tools upload your files to their servers, have strict file size limits, watermark your output, and run slowly. NoUploadPDF runs entirely on your machine - it's faster, has no limits, and your files never leave your computer.",
+        "Free online tools upload your files to their servers, have strict file size limits, watermark your output, and run slowly. NoUploadPDF runs entirely on your machine — it's faster, has no limits, and your files never leave your computer.",
     },
     {
       question: "How fast will I actually see results?",
@@ -599,13 +588,12 @@ function FAQSection() {
 
 function FinalCTA() {
   return (
-    <section className="noise-bg relative border-border border-t py-24 md:py-32">
-      <div className="absolute inset-0 bg-linear-to-b from-accent/5 to-transparent" />
+    <section className="relative border-border border-t py-24 md:py-32">
       <div className="relative z-10 mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Badge
             variant="outline"
-            className="mb-6 border-accent/30 bg-accent/5 font-mono text-[11px] text-accent"
+            className="mb-6 h-6 gap-1.5 border-accent/25 bg-accent/5 px-3 font-mono text-[11px] text-accent"
           >
             <Lightning size={12} weight="fill" />
             Early adopter pricing
@@ -615,46 +603,46 @@ function FinalCTA() {
             Stop uploading. Start owning.
           </h2>
 
-          <p className="mx-auto mb-4 max-w-md text-muted-foreground text-sm leading-relaxed">
+          <p className="mx-auto mb-6 max-w-md text-muted-foreground leading-relaxed">
             Go from dragging files to a sketchy website and waiting… to
             processing PDFs locally in under a second.
           </p>
 
-          <div className="mx-auto mb-8 grid max-w-sm grid-cols-2 gap-4 text-left">
+          <div className="mx-auto mb-10 grid max-w-sm grid-cols-2 gap-6 text-left">
             <div>
-              <p className="mb-2 font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+              <p className="mb-3 font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
                 Before
               </p>
-              <ul className="space-y-1.5 text-muted-foreground text-xs">
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 inline-block size-1 shrink-0 bg-muted-foreground/50" />
+              <ul className="space-y-2 text-muted-foreground text-sm">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-muted-foreground/40" />
                   Upload files to strangers
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 inline-block size-1 shrink-0 bg-muted-foreground/50" />
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-muted-foreground/40" />
                   Wait for slow processing
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 inline-block size-1 shrink-0 bg-muted-foreground/50" />
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-muted-foreground/40" />
                   Pay $12/month forever
                 </li>
               </ul>
             </div>
             <div>
-              <p className="mb-2 font-mono text-[10px] text-accent uppercase tracking-wider">
+              <p className="mb-3 font-mono text-[10px] text-accent uppercase tracking-wider">
                 After
               </p>
-              <ul className="space-y-1.5 text-xs">
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 inline-block size-1 shrink-0 bg-accent" />
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-accent" />
                   Files never leave your machine
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 inline-block size-1 shrink-0 bg-accent" />
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-accent" />
                   Done in under a second
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 inline-block size-1 shrink-0 bg-accent" />
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-accent" />
                   One payment, yours forever
                 </li>
               </ul>
@@ -664,15 +652,15 @@ function FinalCTA() {
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button
               size="lg"
-              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
+              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm shadow-[0_1px_3px_rgba(232,97,60,0.3)] hover:bg-accent/90"
             >
-              Get it for $19
+              Get lifetime access
               <ArrowRight size={16} weight="bold" />
             </Button>
           </div>
 
-          <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-            Digital license · One-time purchase · No subscription ·{" "}
+          <p className="mt-5 font-mono text-[11px] text-muted-foreground">
+            $19 one-time · Digital license · No subscription ·{" "}
             <Link
               href="/refund-policy"
               className="text-accent hover:text-accent/80"
@@ -681,7 +669,7 @@ function FinalCTA() {
             </Link>
           </p>
 
-          <p className="mt-8 font-mono text-[10px] text-muted-foreground/60">
+          <p className="mt-8 font-mono text-[10px] text-muted-foreground/50">
             Price increases to $29 after launch period ends
           </p>
         </div>
@@ -695,8 +683,8 @@ function Footer() {
     <footer className="border-border border-t py-8">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
         <div className="flex items-center gap-2">
-          <div className="flex size-5 items-center justify-center rounded bg-accent text-accent-foreground">
-            <FileX size={12} weight="bold" />
+          <div className="flex size-5 items-center justify-center rounded-md bg-foreground text-background">
+            <FileX size={11} weight="bold" />
           </div>
           <span className="font-mono text-[11px] text-muted-foreground">
             NoUploadPDF
@@ -735,7 +723,7 @@ function Footer() {
             Refunds
           </Link>
         </div>
-        <p className="font-mono text-[10px] text-muted-foreground/60">
+        <p className="font-mono text-[10px] text-muted-foreground/50">
           Built by indie devs who hate uploading PDFs.
         </p>
       </div>
