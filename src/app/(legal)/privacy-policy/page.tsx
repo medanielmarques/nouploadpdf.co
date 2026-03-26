@@ -2,7 +2,7 @@ import Link from "next/link"
 
 export default function PrivacyPolicy() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 pt-0 pb-12 sm:px-6 lg:px-8">
       <h1 className="mb-4 font-bold text-4xl text-foreground tracking-tight">
         NoUploadPDF – Privacy Policy
       </h1>
@@ -22,14 +22,35 @@ export default function PrivacyPolicy() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          PDF files and local processing
+          Desktop application privacy
         </h2>
         <p>
-          NoUploadPDF is built so that PDF merging, splitting, and compression
-          run on your device. We do not need—and do not design the Service to
-          receive—your PDF file contents on our servers in order to perform
-          those core operations. If you contact support and voluntarily attach a
-          file, that is separate from normal product use.
+          The NoUploadPDF desktop application operates with complete privacy:
+        </p>
+        <ul className="list-inside list-disc space-y-2 pl-4">
+          <li>
+            <strong>Local processing:</strong> All PDF merging, splitting, and
+            compression run entirely on your device. Your files are never
+            uploaded to our servers or any third party.
+          </li>
+          <li>
+            <strong>No telemetry:</strong> The application includes no
+            telemetry, tracking, or analytics whatsoever.
+          </li>
+          <li>
+            <strong>No data collection:</strong> The application does not
+            collect, transmit, or share any usage data, file contents, or
+            personal information.
+          </li>
+          <li>
+            <strong>Support files:</strong> If you contact support and
+            voluntarily attach a file, that is separate from normal product use.
+          </li>
+        </ul>
+        <p>
+          The sections below apply only to our website at nouploadpdf.co. The
+          desktop application operates independently and privately on your
+          device.
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
@@ -85,6 +106,17 @@ export default function PrivacyPolicy() {
           delivery, or hosting), only as needed for those purposes. We may also
           disclose information if required by law or to protect rights and
           safety.
+        </p>
+
+        <h2 className="mt-10 font-semibold text-2xl text-foreground">
+          Data retention
+        </h2>
+        <p>
+          We retain personal information only for as long as necessary to
+          fulfill the purposes described in this Policy, or as required by law.
+          Purchase and transaction records are kept for the period required by
+          applicable tax and accounting regulations. When information is no
+          longer needed, we delete or anonymize it using reasonable means.
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">

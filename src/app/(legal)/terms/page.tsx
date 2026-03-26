@@ -2,7 +2,7 @@ import Link from "next/link"
 
 export default function TermsAndConditions() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 pt-0 pb-12 sm:px-6 lg:px-8">
       <h1 className="mb-4 font-bold text-4xl text-foreground tracking-tight">
         NoUploadPDF – Terms of Service
       </h1>
@@ -66,14 +66,47 @@ export default function TermsAndConditions() {
           Subject to these Terms and payment of applicable fees, we grant you a
           personal, non-exclusive, non-transferable license to install and use
           the Software in line with the documentation and any license terms
-          presented at purchase. You may not copy, modify, distribute, sell,
-          lease, sublicense, or reverse engineer the Software except where
-          applicable law forbids such a restriction. You are responsible for
-          keeping your license keys, downloads, and devices secure.
+          presented at purchase. Each license is for personal use on up to{" "}
+          <strong>three (3) devices</strong> owned or controlled by you. You may
+          not copy, modify, distribute, sell, lease, sublicense, or reverse
+          engineer the Software except where applicable law forbids such a
+          restriction. You are responsible for keeping your license keys,
+          downloads, and devices secure.
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          4. Prohibited uses
+          4. Restrictions
+        </h2>
+        <p>You may not:</p>
+        <ul className="list-inside list-disc space-y-2 pl-4">
+          <li>
+            Resell, redistribute, or sublicense the Software or any rights
+            granted under this Agreement.
+          </li>
+          <li>
+            Remove, alter, or obscure any copyright, trademark, or other
+            proprietary notices in the Software.
+          </li>
+          <li>Rent or lease access to the Software to third parties.</li>
+          <li>
+            Use the Software on more devices than permitted by your license
+            tier.
+          </li>
+        </ul>
+
+        <h2 className="mt-10 font-semibold text-2xl text-foreground">
+          5. Code signing and distribution
+        </h2>
+        <p>
+          All Software executables distributed by NoUploadPDF are digitally
+          code-signed for your security. The digital signature confirms that the
+          file has not been altered after distribution. You should only install
+          executables obtained directly from nouploadpdf.co or an authorized
+          distribution channel.
+        </p>
+
+        <h2 className="mt-10 font-semibold text-2xl text-foreground">
+          7. Prohibited uses
         </h2>
         <p>You agree not to:</p>
         <ul className="list-inside list-disc space-y-2 pl-4">
@@ -96,7 +129,7 @@ export default function TermsAndConditions() {
         </ul>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          5. Feedback
+          8. Feedback
         </h2>
         <p>
           If you send us ideas, suggestions, or feedback about the Service, you
@@ -106,7 +139,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          6. Software accuracy and your data
+          9. Software accuracy and your data
         </h2>
         <p>
           PDF tools can behave differently depending on source files, operating
@@ -117,7 +150,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          7. Fees and payment
+          10. Fees and payment
         </h2>
         <p>
           The Software is offered for a one-time purchase fee. Current pricing
@@ -135,7 +168,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          8. Privacy
+          11. Privacy
         </h2>
         <p>
           Our{" "}
@@ -150,7 +183,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          9. Third-party services
+          12. Third-party services
         </h2>
         <p>
           The Service may link to or rely on third parties (for example, payment
@@ -159,7 +192,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          10. Disclaimer
+          13. Disclaimer
         </h2>
         <p>
           The Service is provided &quot;as is&quot; without warranties of any
@@ -170,7 +203,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          11. Limitation of liability
+          14. Limitation of liability
         </h2>
         <p>
           To the maximum extent permitted by law, NoUploadPDF shall not be
@@ -180,7 +213,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          12. Dispute resolution
+          15. Dispute resolution
         </h2>
         <p>
           Before initiating legal proceedings, you agree to try to resolve
@@ -190,7 +223,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          13. Changes
+          16. Changes
         </h2>
         <p>
           We may modify these Terms. Changes will be effective when posted
@@ -199,7 +232,7 @@ export default function TermsAndConditions() {
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          14. Contact
+          17. Contact
         </h2>
         <p>
           Questions about these Terms:{" "}
