@@ -616,10 +616,6 @@ function PricingSection() {
     <section className="border-border border-t py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-xs text-center">
-          <p className="mb-1 font-mono text-[11px] text-muted-foreground">
-            Launch price
-          </p>
-
           <div className="mt-4 mb-1 font-bold text-7xl leading-none tracking-tight">
             $19
           </div>
@@ -637,16 +633,6 @@ function PricingSection() {
 
           <p className="mt-5 font-mono text-[11px] text-muted-foreground">
             No subscription · Works offline · Runs locally
-          </p>
-
-          <p className="mt-6 font-mono text-[11px] text-muted-foreground/50">
-            Price increases to $29 after launch ·{" "}
-            <Link
-              href="/refund-policy"
-              className="transition-colors hover:text-muted-foreground"
-            >
-              Refund policy
-            </Link>
           </p>
         </div>
       </div>
