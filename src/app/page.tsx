@@ -15,6 +15,7 @@ import {
   Timer,
   UploadSimple,
 } from "@phosphor-icons/react/dist/ssr"
+import Link from "next/link"
 import {
   Accordion,
   AccordionContent,
@@ -30,7 +31,7 @@ function Nav() {
     <nav className="fixed top-0 right-0 left-0 z-50 border-border/50 border-b bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
         <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center bg-accent text-accent-foreground">
+          <div className="flex size-7 items-center justify-center rounded bg-accent text-accent-foreground">
             <FileX size={16} weight="bold" />
           </div>
           <span className="font-semibold text-sm tracking-tight">
@@ -541,7 +542,7 @@ function FAQSection() {
     {
       question: "What if it doesn't work with my files?",
       answer:
-        "We offer a 30-day money-back guarantee, no questions asked. If it doesn't handle your PDFs the way you expect, you get a full refund. We've tested with thousands of PDF formats, but your satisfaction is what matters.",
+        "Email us with details—we'll help troubleshoot. Because NoUploadPDF is a digital download, our Refund Policy applies: once your license or download access is delivered, purchases generally aren't refundable (see the policy for exceptions that may apply where you live). We still want you to get value from the app, so reach out if something's wrong technically.",
     },
     {
       question: "How is this different from free online PDF tools?",
@@ -671,7 +672,13 @@ function FinalCTA() {
           </div>
 
           <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-            30-day money-back guarantee · One-time purchase · No subscription
+            Digital license · One-time purchase · No subscription ·{" "}
+            <Link
+              href="/refund-policy"
+              className="text-accent hover:text-accent/80"
+            >
+              Refund policy
+            </Link>
           </p>
 
           <p className="mt-8 font-mono text-[10px] text-muted-foreground/60">
@@ -688,32 +695,45 @@ function Footer() {
     <footer className="border-border border-t py-8">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
         <div className="flex items-center gap-2">
-          <div className="flex size-5 items-center justify-center bg-accent text-accent-foreground">
+          <div className="flex size-5 items-center justify-center rounded bg-accent text-accent-foreground">
             <FileX size={12} weight="bold" />
           </div>
           <span className="font-mono text-[11px] text-muted-foreground">
             NoUploadPDF
           </span>
         </div>
-        <div className="flex gap-6 font-mono text-[11px] text-muted-foreground">
-          <a
-            href="https://twitter.com"
+        <div className="flex max-w-md flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] text-muted-foreground sm:max-w-none sm:justify-end">
+          <Link
+            href="https://x.com/medanielmarques"
+            target="_blank"
             className="transition-colors hover:text-foreground"
           >
             Twitter
-          </a>
-          <a
-            href="https://github.com"
-            className="transition-colors hover:text-foreground"
-          >
-            GitHub
-          </a>
-          <a
-            href="mailto:hello@nouploadpdf.co"
+          </Link>
+          <Link
+            href="mailto:hi@danielmarqu.es"
             className="transition-colors hover:text-foreground"
           >
             Contact
-          </a>
+          </Link>
+          <Link
+            href="/terms"
+            className="transition-colors hover:text-foreground"
+          >
+            Terms
+          </Link>
+          <Link
+            href="/privacy-policy"
+            className="transition-colors hover:text-foreground"
+          >
+            Privacy
+          </Link>
+          <Link
+            href="/refund-policy"
+            className="transition-colors hover:text-foreground"
+          >
+            Refunds
+          </Link>
         </div>
         <p className="font-mono text-[10px] text-muted-foreground/60">
           Built by indie devs who hate uploading PDFs.
