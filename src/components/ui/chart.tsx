@@ -92,6 +92,7 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
 
   return (
     <style
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: CSS variables from chart config only; no user HTML
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
@@ -203,10 +204,11 @@ function ChartTooltipContent({
             const key = `${nameKey ?? item.name ?? item.dataKey ?? "value"}`
             const itemConfig = getPayloadConfigFromPayload(config, item, key)
             const indicatorColor = color ?? item.payload?.fill ?? item.color
+            const rowKey = `${key}-${String(item.dataKey ?? "")}-${String(item.name ?? "")}-${String(item.value ?? "")}-${String(indicatorColor ?? "")}`
 
             return (
               <div
-                key={index}
+                key={rowKey}
                 className={cn(
                   "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground",
                   indicator === "dot" && "items-center",
@@ -298,13 +300,14 @@ function ChartLegendContent({
     >
       {payload
         .filter((item) => item.type !== "none")
-        .map((item, index) => {
+        .map((item) => {
           const key = `${nameKey ?? item.dataKey ?? "value"}`
           const itemConfig = getPayloadConfigFromPayload(config, item, key)
+          const rowKey = `${key}-${String(item.dataKey ?? "")}-${String(item.value ?? "")}-${String(item.color ?? "")}`
 
           return (
             <div
-              key={index}
+              key={rowKey}
               className={cn(
                 "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground",
               )}

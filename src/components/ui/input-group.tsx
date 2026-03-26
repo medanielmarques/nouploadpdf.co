@@ -45,21 +45,39 @@ const inputGroupAddonVariants = cva(
 function InputGroupAddon({
   className,
   align = "inline-start",
+  onClick,
+  onKeyDown,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
+  const focusGroupInput = (el: HTMLElement) => {
+    el.parentElement?.querySelector("input")?.focus()
+  }
+
   return (
     <div
       role="group"
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
+      {...props}
       onClick={(e) => {
+        onClick?.(e)
+        if (e.defaultPrevented) return
         if ((e.target as HTMLElement).closest("button")) {
           return
         }
-        e.currentTarget.parentElement?.querySelector("input")?.focus()
+        focusGroupInput(e.currentTarget)
       }}
-      {...props}
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (e.defaultPrevented) return
+        if (e.key !== "Enter" && e.key !== " ") return
+        if ((e.target as HTMLElement).closest("button")) {
+          return
+        }
+        e.preventDefault()
+        focusGroupInput(e.currentTarget)
+      }}
     />
   )
 }
