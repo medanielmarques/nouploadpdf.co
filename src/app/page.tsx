@@ -106,7 +106,7 @@ function Hero() {
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button
               size="lg"
-              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm shadow-[0_1px_3px_rgba(232,97,60,0.3)] hover:bg-accent/90"
+              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
             >
               Get lifetime access
               <ArrowRight size={16} weight="bold" />
@@ -570,91 +570,79 @@ function FAQSection() {
   )
 }
 
-function FinalCTA() {
+function BeforeAfterSection() {
   return (
-    <section className="relative border-border border-t py-24 md:py-32">
-      <div className="relative z-10 mx-auto max-w-5xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <Badge
-            variant="outline"
-            className="mb-6 h-6 gap-1.5 border-accent/25 bg-accent/5 px-3 font-mono text-[11px] text-accent"
-          >
-            <Lightning size={12} weight="fill" />
-            Early adopter pricing
-          </Badge>
-
-          <h2 className="mb-4 font-bold text-2xl tracking-tight md:text-4xl">
-            Stop uploading. Start owning.
+    <section className="border-border border-t py-20 md:py-28">
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="mx-auto max-w-lg text-center">
+          <h2 className="mb-12 font-bold text-2xl tracking-tight md:text-3xl">
+            No uploads. No waiting.
           </h2>
 
-          <p className="mx-auto mb-6 max-w-md text-muted-foreground leading-relaxed">
-            Go from dragging files to a sketchy website and waiting… to
-            processing PDFs locally in under a second.
-          </p>
-
-          <div className="mx-auto mb-10 grid max-w-sm grid-cols-2 gap-6 text-left">
+          <div className="grid grid-cols-2 gap-8 text-left">
             <div>
-              <p className="mb-3 font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+              <p className="mb-4 font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
                 Before
               </p>
-              <ul className="space-y-2 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-muted-foreground/40" />
-                  Upload files to strangers
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-muted-foreground/40" />
-                  Wait for slow processing
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-muted-foreground/40" />
-                  Pay $12/month forever
-                </li>
+              <ul className="space-y-3 text-muted-foreground text-sm">
+                <li>Upload files online</li>
+                <li>Wait for processing</li>
+                <li>Monthly subscription</li>
               </ul>
             </div>
             <div>
-              <p className="mb-3 font-mono text-[10px] text-accent uppercase tracking-wider">
+              <p className="mb-4 font-mono text-[10px] text-accent uppercase tracking-widest">
                 After
               </p>
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  Files never leave your machine
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  Done in under a second
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  One payment, yours forever
-                </li>
+              <ul className="space-y-3 text-sm">
+                <li>Runs locally</li>
+                <li>Instant processing</li>
+                <li>One-time payment</li>
               </ul>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button
-              size="lg"
-              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm shadow-[0_1px_3px_rgba(232,97,60,0.3)] hover:bg-accent/90"
-            >
-              Get lifetime access
-              <ArrowRight size={16} weight="bold" />
-            </Button>
+function PricingSection() {
+  return (
+    <section className="border-border border-t py-20 md:py-28">
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="mx-auto max-w-xs text-center">
+          <p className="mb-1 font-mono text-[11px] text-muted-foreground">
+            Launch price
+          </p>
+
+          <div className="mt-4 mb-1 font-bold text-7xl leading-none tracking-tight">
+            $19
           </div>
+          <p className="mb-8 font-mono text-muted-foreground text-sm">
+            one-time
+          </p>
+
+          <Button
+            size="lg"
+            className="h-11 w-full gap-2 bg-accent px-6 text-accent-foreground text-sm shadow-[0_1px_3px_rgba(232,97,60,0.3)] hover:bg-accent/90"
+          >
+            Get lifetime access
+            <ArrowRight size={16} weight="bold" />
+          </Button>
 
           <p className="mt-5 font-mono text-[11px] text-muted-foreground">
-            $19 one-time · Digital license · No subscription ·{" "}
+            No subscription · Works offline · Runs locally
+          </p>
+
+          <p className="mt-6 font-mono text-[11px] text-muted-foreground/50">
+            Price increases to $29 after launch ·{" "}
             <Link
               href="/refund-policy"
-              className="text-accent hover:text-accent/80"
+              className="transition-colors hover:text-muted-foreground"
             >
               Refund policy
             </Link>
-          </p>
-
-          <p className="mt-8 font-mono text-[10px] text-muted-foreground/50">
-            Price increases to $29 after launch period ends
           </p>
         </div>
       </div>
@@ -726,7 +714,8 @@ export default function Home() {
         {/* <SocialProofSection /> */}
         <HowItWorksSection />
         <FAQSection />
-        <FinalCTA />
+        <BeforeAfterSection />
+        <PricingSection />
       </main>
       <Footer />
     </>
