@@ -1,6 +1,6 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 import {
-  ArrowRight,
+  ArrowRightIcon,
   CheckCircle,
   Clock,
   CloudSlash,
@@ -39,25 +39,20 @@ function Nav() {
             NoUploadPDF
           </span>
         </div>
-        <div className="flex items-center gap-5">
-          <a
-            href="#features"
+        <div className="flex items-center gap-6">
+          <Link
+            href="https://nouploadpdf.featurebase.app"
+            target="_blank"
             className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
-            Features
-          </a>
-          <a
-            href="#how-it-works"
-            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
-          >
-            How it works
-          </a>
-          <a
+            Feedback
+          </Link>
+          <Link
             href="#faq"
             className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
             FAQ
-          </a>
+          </Link>
           <Button size="sm" className="h-8 px-3.5 text-xs">
             Get lifetime access
           </Button>
@@ -100,7 +95,7 @@ function Hero() {
           </h1>
 
           <p className="mx-auto mb-8 max-w-sm text-lg text-muted-foreground leading-relaxed">
-            Merge, split, compress — all locally.
+            Merge, split, compress - all locally.
           </p>
 
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -109,7 +104,7 @@ function Hero() {
               className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
             >
               Get lifetime access
-              <ArrowRight size={16} weight="bold" />
+              <ArrowRightIcon size={16} weight="bold" />
             </Button>
             <Button
               variant="outline"
@@ -140,9 +135,9 @@ function Hero() {
             </div>
             <div className="relative bg-[#FAFAF9] p-8 md:p-10">
               <div className="grid grid-cols-3 gap-3">
-                <MockFileCard name="contract.pdf" size="2.4 MB" />
-                <MockFileCard name="invoice_q4.pdf" size="1.1 MB" />
-                <MockFileCard name="design_spec.pdf" size="5.7 MB" />
+                <MockFileCard name="proposal_cover.pdf" size="0.8 MB" />
+                <MockFileCard name="case_studies.pdf" size="3.2 MB" />
+                <MockFileCard name="pricing.pdf" size="1.1 MB" />
               </div>
               <div className="my-5 flex items-center justify-center gap-3">
                 <div className="h-px flex-1 bg-border" />
@@ -170,7 +165,7 @@ function Hero() {
                 </div>
               </div>
               <p className="mt-5 text-center font-mono text-[10px] text-muted-foreground/60">
-                Runs entirely on your machine — your files never leave your
+                Runs entirely on your machine - your files never leave your
                 device
               </p>
             </div>
@@ -199,7 +194,7 @@ function ProblemSection() {
       icon: UploadSimple,
       title: "You upload sensitive contracts to random websites",
       description:
-        "Every time you use an online PDF tool, your files pass through someone else's server. NDAs, tax docs, client work — all in someone else's hands.",
+        "Every time you use an online PDF tool, your files pass through someone else's server. NDAs, tax docs, client work - all in someone else's hands.",
     },
     {
       icon: Clock,
@@ -227,7 +222,7 @@ function ProblemSection() {
           </h2>
           <p className="mb-14 max-w-md text-muted-foreground leading-relaxed">
             Every online PDF tool asks you to do the one thing you shouldn't
-            have to — upload your files to a stranger's server.
+            have to - upload your files to a stranger's server.
           </p>
         </div>
 
@@ -451,7 +446,7 @@ function HowItWorksSection() {
       number: "01",
       title: "Drop your files",
       description:
-        "Drag PDFs into the app. They stay on your disk — nothing gets uploaded anywhere.",
+        "Drag PDFs into the app. They stay on your disk - nothing gets uploaded anywhere.",
     },
     {
       number: "02",
@@ -488,7 +483,7 @@ function HowItWorksSection() {
               key={step.number}
               className="relative rounded-xl border border-border bg-white p-6"
             >
-              <span className="font-mono text-4xl text-accent/15 leading-none">
+              <span className="font-mono text-4xl text-accent leading-none">
                 {step.number}
               </span>
               <h3 className="mt-3 mb-2 font-semibold text-[15px]">
@@ -510,27 +505,22 @@ function FAQSection() {
     {
       question: "Is this right for me if I only edit PDFs occasionally?",
       answer:
-        "Yes. There's no subscription, so you're not paying for months you don't use it. Buy once, use it whenever you need it — whether that's daily or once a month. It's $19 total, forever.",
+        "Yes. There's no subscription, so you're not paying for months you don't use it. Buy once, use it whenever you need it - whether that's daily or once a month. It's $19 total, forever.",
     },
     {
       question: "What if it doesn't work with my files?",
       answer:
-        "Email us with details — we'll help troubleshoot. Because NoUploadPDF is a digital download, our Refund Policy applies: once your license or download access is delivered, purchases generally aren't refundable (see the policy for exceptions that may apply where you live). We still want you to get value from the app, so reach out if something's wrong technically.",
+        "Email us with details - we'll help troubleshoot. Because NoUploadPDF is a digital download, our Refund Policy applies: once your license or download access is delivered, purchases generally aren't refundable (see the policy for exceptions that may apply where you live). We still want you to get value from the app, so reach out if something's wrong technically.",
     },
     {
       question: "How is this different from free online PDF tools?",
       answer:
-        "Free online tools upload your files to their servers, have strict file size limits, watermark your output, and run slowly. NoUploadPDF runs entirely on your machine — it's faster, has no limits, and your files never leave your computer.",
+        "Free online tools upload your files to their servers, have strict file size limits, watermark your output, and run slowly. NoUploadPDF runs entirely on your machine - it's faster, has no limits, and your files never leave your computer.",
     },
     {
       question: "How fast will I actually see results?",
       answer:
         "Instantly. Download, open, drop your files. Most operations complete in under a second. There's no account to create, no onboarding flow, no setup wizard. You'll be merging PDFs within 30 seconds of purchasing.",
-    },
-    {
-      question: "What's the catch? Why is it so cheap?",
-      answer:
-        "No catch. We don't run servers (your files are processed locally), so our costs are near zero. No cloud infrastructure means we can charge a one-time fee instead of a monthly subscription. You get a better product, we get a sustainable business.",
     },
   ]
 
@@ -574,30 +564,42 @@ function BeforeAfterSection() {
   return (
     <section className="border-border border-t py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="mx-auto max-w-lg text-center">
+        <div className="mx-auto max-w-sm text-center">
           <h2 className="mb-12 font-bold text-2xl tracking-tight md:text-3xl">
             No uploads. No waiting.
           </h2>
 
-          <div className="grid grid-cols-2 gap-8 text-left">
+          <div className="grid grid-cols-2 gap-8 text-center">
             <div>
-              <p className="mb-4 font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+              <p className="mb-4 font-bold font-mono text-xs uppercase tracking-widest">
                 Before
               </p>
               <ul className="space-y-3 text-muted-foreground text-sm">
-                <li>Upload files online</li>
-                <li>Wait for processing</li>
-                <li>Monthly subscription</li>
+                <li className="flex items-center justify-center gap-2">
+                  <p>❌</p> Upload files online{" "}
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <p>❌</p> Wait for processing
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <p>❌</p> Monthly subscription
+                </li>
               </ul>
             </div>
             <div>
-              <p className="mb-4 font-mono text-[10px] text-accent uppercase tracking-widest">
+              <p className="mb-4 font-bold font-mono text-accent text-xs uppercase tracking-widest">
                 After
               </p>
               <ul className="space-y-3 text-sm">
-                <li>Runs locally</li>
-                <li>Instant processing</li>
-                <li>One-time payment</li>
+                <li className="flex items-center justify-center gap-2">
+                  <p>✅</p> Runs locally
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <p>✅</p> Instant processing
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <p>✅</p> One-time payment
+                </li>
               </ul>
             </div>
           </div>
@@ -628,7 +630,7 @@ function PricingSection() {
             className="h-11 w-full gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
           >
             Get lifetime access
-            <ArrowRight size={16} weight="bold" />
+            <ArrowRightIcon size={16} weight="bold" />
           </Button>
 
           <p className="mt-5 font-mono text-[11px] text-muted-foreground">
@@ -710,11 +712,11 @@ export default function Home() {
       <main>
         <Hero />
         <ProblemSection />
+        <BeforeAfterSection />
         <FeaturesSection />
         {/* <SocialProofSection /> */}
         <HowItWorksSection />
         <FAQSection />
-        <BeforeAfterSection />
         <PricingSection />
       </main>
       <Footer />
