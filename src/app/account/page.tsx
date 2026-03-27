@@ -4,7 +4,7 @@ import {
   AppleLogo,
   ArrowClockwise,
   ArrowLeftIcon,
-  ArrowSquareOut,
+  ArrowSquareOutIcon,
   Copy,
   Desktop,
   DownloadSimple,
@@ -126,7 +126,7 @@ function CopyLicenseButton({ licenseKey }: { licenseKey: string }) {
       type="button"
       variant="outline"
       size="sm"
-      className="h-9 gap-1.5 px-3 text-xs"
+      className="h-9 shrink-0 gap-1.5 px-3 text-xs"
       onClick={handleCopy}
     >
       <Copy size={14} weight="bold" />
@@ -146,18 +146,6 @@ function DashboardActions({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button
-        asChild
-        variant="outline"
-        size="sm"
-        className="h-9 gap-1.5 px-3 text-xs"
-      >
-        <Link href="/">
-          <ArrowLeftIcon size={14} weight="bold" />
-          Website
-        </Link>
-      </Button>
-
       {canOpenBilling ? (
         <Button
           asChild
@@ -165,10 +153,10 @@ function DashboardActions({
           size="sm"
           className="h-9 gap-1.5 px-3 text-xs"
         >
-          <a href="/api/paddle/portal">
-            <ArrowSquareOut size={14} weight="bold" />
+          <Link href="/api/paddle/portal" target="_blank">
+            <ArrowSquareOutIcon size={14} weight="bold" />
             Billing
-          </a>
+          </Link>
         </Button>
       ) : null}
 
@@ -230,10 +218,10 @@ function DownloadGroupCard({ group }: { group: DownloadGroup }) {
                 asChild
                 className="h-10 gap-2 bg-accent px-4 text-accent-foreground text-sm hover:bg-accent/90"
               >
-                <a href={item.href}>
+                <Link href={item.href} target="_blank">
                   <DownloadSimple size={16} weight="bold" />
                   Download
-                </a>
+                </Link>
               </Button>
             ) : (
               <Button
@@ -292,7 +280,7 @@ function EmptyAccessState({
             className="h-10 gap-2 bg-accent px-4 text-accent-foreground text-sm hover:bg-accent/90"
           >
             <Link href="/checkout">
-              <ArrowSquareOut size={16} weight="bold" />
+              <ArrowSquareOutIcon size={16} weight="bold" />
               Get lifetime access
             </Link>
           </Button>
@@ -543,7 +531,7 @@ function SignedOutPanel({
         <div className="mt-8 border-border border-t pt-6">
           <Button asChild variant="outline" className="h-11 gap-2 px-5 text-sm">
             <Link href="/checkout">
-              <ArrowSquareOut size={16} weight="bold" />
+              <ArrowSquareOutIcon size={16} weight="bold" />
               Get lifetime access
             </Link>
           </Button>
@@ -813,20 +801,20 @@ export default function AccountPage() {
                   key={license.id}
                   className="rounded-2xl border border-border bg-white p-5 shadow-[0_2px_20px_rgba(0,0,0,0.06)]"
                 >
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="min-w-0 flex-1">
-                      <p className="mb-2 font-bold font-mono text-accent text-xs uppercase tracking-widest">
-                        License key
-                      </p>
-                      <p className="overflow-x-auto rounded-xl border border-border bg-background px-4 py-3 font-mono text-sm leading-relaxed">
+                  <div className="min-w-0">
+                    <p className="mb-2 font-bold font-mono text-accent text-xs uppercase tracking-widest">
+                      License key
+                    </p>
+                    <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-background py-2 pr-2 pl-4">
+                      <p className="min-w-0 flex-1 overflow-x-auto font-mono text-sm leading-relaxed">
                         {license.licenseKey}
                       </p>
-                      <p className="mt-3 text-muted-foreground text-sm">
-                        Purchased on{" "}
-                        {DATE_FORMATTER.format(new Date(license.createdAt))}
-                      </p>
+                      <CopyLicenseButton licenseKey={license.licenseKey} />
                     </div>
-                    <CopyLicenseButton licenseKey={license.licenseKey} />
+                    <p className="mt-3 text-muted-foreground text-sm">
+                      Purchased on{" "}
+                      {DATE_FORMATTER.format(new Date(license.createdAt))}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -842,22 +830,6 @@ export default function AccountPage() {
                     Pick your operating system
                   </h2>
                 </div>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  className="h-9 gap-1.5 px-3 text-xs"
-                  disabled={isLoadingAccount}
-                  onClick={() => void loadAccount()}
-                >
-                  {isLoadingAccount ? (
-                    <SpinnerGap size={14} className="animate-spin" />
-                  ) : (
-                    <ArrowClockwise size={14} weight="bold" />
-                  )}
-                  Refresh
-                </Button>
               </div>
 
               <div className="grid gap-4">
