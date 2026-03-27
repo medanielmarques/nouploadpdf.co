@@ -18,6 +18,30 @@ function getOptionalEnv(name: string) {
   return value
 }
 
+type PaddleEnvironment = "sandbox" | "production"
+
+function getPaddleEnvironment(): PaddleEnvironment {
+  const value = getOptionalEnv("PADDLE_ENV")
+
+  if (!value) {
+    return "sandbox"
+  }
+
+  const normalizedValue = value.toLowerCase()
+
+  if (normalizedValue === "sandbox") {
+    return "sandbox"
+  }
+
+  if (normalizedValue === "live" || normalizedValue === "production") {
+    return "production"
+  }
+
+  throw new Error(
+    `Invalid PADDLE_ENV value: ${value}. Expected "sandbox" or "production".`,
+  )
+}
+
 export function getAuthConfig() {
   return {
     baseUrl: getRequiredEnv("BETTER_AUTH_URL").replace(/\/$/, ""),
@@ -42,7 +66,7 @@ export function getResendConfig() {
 export function getPaddleServerConfig() {
   return {
     apiKey: getRequiredEnv("PADDLE_API_KEY"),
-    environment: getOptionalEnv("PADDLE_ENV") ?? "sandbox",
+    environment: getPaddleEnvironment(),
     webhookSecret: getRequiredEnv("PADDLE_WEBHOOK_SECRET"),
   }
 }
@@ -50,8 +74,10 @@ export function getPaddleServerConfig() {
 export function getPaddleCheckoutConfig() {
   return {
     clientToken: getRequiredEnv("NEXT_PUBLIC_PADDLE_CLIENT_TOKEN"),
+    environment: getPaddleEnvironment(),
     priceId: getRequiredEnv("PADDLE_PRICE_ID"),
   }
 }
 
-export { getOptionalEnv, getRequiredEnv }
+export type { PaddleEnvironment }
+export { getOptionalEnv, getPaddleEnvironment, getRequiredEnv }
