@@ -41,6 +41,13 @@ function Nav() {
         </div>
         <div className="flex items-center gap-6">
           <Link
+            href="/#pricing"
+            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
+          >
+            Pricing
+          </Link>
+
+          <Link
             href="https://nouploadpdf.featurebase.app"
             target="_blank"
             className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
@@ -48,7 +55,7 @@ function Nav() {
             Feedback
           </Link>
           <Link
-            href="#faq"
+            href="/#faq"
             className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
             FAQ
@@ -606,7 +613,7 @@ function BeforeAfterSection() {
 
 function PricingSection() {
   return (
-    <section className="border-border border-t py-20 md:py-28">
+    <section id="pricing" className="border-border border-t py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-xs text-center">
           <div className="mt-4 mb-1 font-bold text-7xl leading-none tracking-tight">
