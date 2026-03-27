@@ -46,6 +46,12 @@ function Nav() {
           >
             Pricing
           </Link>
+          <Link
+            href="/account"
+            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
+          >
+            My downloads
+          </Link>
 
           <Link
             href="https://nouploadpdf.featurebase.app"
@@ -60,8 +66,8 @@ function Nav() {
           >
             FAQ
           </Link>
-          <Button size="sm" className="h-8 px-3.5 text-xs">
-            Get lifetime access
+          <Button asChild size="sm" className="h-8 px-3.5 text-xs">
+            <Link href="/checkout">Get lifetime access</Link>
           </Button>
         </div>
       </div>
@@ -105,15 +111,16 @@ function Hero() {
             Merge, split, compress - all locally.
           </p>
 
-          <div>
-            <Button
-              size="lg"
-              className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
-            >
+          <Button
+            asChild
+            size="lg"
+            className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
+          >
+            <Link href="/checkout">
               Get lifetime access
               <ArrowRightIcon size={16} weight="bold" />
-            </Button>
-          </div>
+            </Link>
+          </Button>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
             <ValuePill icon={CloudSlash} label="No uploads" />
@@ -624,11 +631,14 @@ function PricingSection() {
           </p>
 
           <Button
+            asChild
             size="lg"
             className="h-11 w-full gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
           >
-            Get lifetime access
-            <ArrowRightIcon size={16} weight="bold" />
+            <Link href="/checkout">
+              Get lifetime access
+              <ArrowRightIcon size={16} weight="bold" />
+            </Link>
           </Button>
 
           <p className="mt-5 font-mono text-[11px] text-muted-foreground">
@@ -665,6 +675,12 @@ function Footer() {
             className="transition-colors hover:text-foreground"
           >
             Email
+          </Link>
+          <Link
+            href="/account"
+            className="transition-colors hover:text-foreground"
+          >
+            Downloads
           </Link>
           <Link
             href="/terms"
