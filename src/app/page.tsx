@@ -98,20 +98,13 @@ function Hero() {
             Merge, split, compress - all locally.
           </p>
 
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div>
             <Button
               size="lg"
               className="h-11 gap-2 bg-accent px-6 text-accent-foreground text-sm hover:bg-accent/90"
             >
               Get lifetime access
               <ArrowRightIcon size={16} weight="bold" />
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="h-11 gap-2 px-6 text-sm"
-            >
-              See how it works
             </Button>
           </div>
 
