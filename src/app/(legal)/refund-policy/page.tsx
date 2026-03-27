@@ -7,85 +7,85 @@ export default function RefundPolicy() {
         NoUploadPDF – Refund Policy
       </h1>
       <p className="mb-8 text-muted-foreground text-sm">
-        <strong>Last updated:</strong> March 26, 2026
+        <strong>Last updated:</strong> March 27, 2026
       </p>
 
       <div className="space-y-6 text-base text-foreground/90 leading-7">
         <p>
-          This Refund Policy describes how purchases work for the NoUploadPDF
-          desktop application when you buy from DANIEL MARQUES PINTO CONSULTORIA
-          EM TECNOLOGIA DA INFORMACAO LTDA, doing business as NoUploadPDF
-          (&quot;NoUploadPDF&quot;, &quot;we&quot;, &quot;us&quot;, or
-          &quot;our&quot;).
-        </p>
-
-        <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          1. One-time license
-        </h2>
-        <p>
-          NoUploadPDF is sold as a <strong>one-time digital license</strong> for
-          desktop software (not a subscription). You receive access through a
-          download, license key, activation, or equivalent means offered at
-          checkout.
-        </p>
-
-        <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          2. Digital product; no refunds after access
-        </h2>
-        <p>
-          <strong>2.1.</strong> The Service is a{" "}
-          <strong>digital product</strong>: you get a copy of the software and
-          the right to use it under our{" "}
+          This Refund Policy describes how refunds work for purchases of the
+          NoUploadPDF desktop application. All transactions are processed by{" "}
+          <strong>Paddle.com</strong>, our authorised reseller and Merchant of
+          Record. Paddle&apos;s own{" "}
           <Link
-            href="/terms"
+            href="https://www.paddle.com/legal/refund-policy"
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-medium text-accent hover:text-accent/80"
           >
-            Terms of Service
-          </Link>
-          . Delivering that good is complete once you can obtain or run the
-          software using the access we provide.
-        </p>
-        <p>
-          <strong>2.2.</strong> Due to the nature of digital products,{" "}
-          <strong>
-            NoUploadPDF cannot be refunded or exchanged once access is granted
-          </strong>
-          . Access is considered granted when your purchase is fulfilled—for
-          example when a download link, license key, activation code, or
-          installer is issued, delivered, or first used (whichever applies to
-          your order)—because the product cannot be &quot;returned&quot; like a
-          physical item.
+            Refund Policy
+          </Link>{" "}
+          applies to all purchases and is incorporated here by reference.
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          3. Before you buy
+          1. 14-day refund window
         </h2>
         <p>
-          Please review the product description on nouploadpdf.co, your platform
-          requirements, and our policies. If you are unsure whether the app fits
-          your workflow, contact us before purchasing:{" "}
+          You may request a refund within <strong>14 days</strong> of your
+          purchase date. Refund requests are reviewed by Paddle on a
+          case-by-case basis; submission within this period does not guarantee a
+          refund. Requests submitted after 14 days of the transaction date will
+          not be eligible unless required by applicable law.
+        </p>
+
+        <h2 className="mt-10 font-semibold text-2xl text-foreground">
+          2. How to request a refund
+        </h2>
+        <p>
+          Refunds are handled directly by Paddle. To submit a refund request:
+        </p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>
+            Use the &quot;View receipt&quot; link in your purchase confirmation
+            email and select &quot;Request refund&quot;; or
+          </li>
+          <li>
+            Visit{" "}
+            <Link
+              href="https://paddle.net"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-accent hover:text-accent/80"
+            >
+              paddle.net
+            </Link>{" "}
+            and select the &quot;Request refund&quot; option.
+          </li>
+        </ul>
+        <p>
+          If you need help locating your order or have questions, contact us at{" "}
           <Link
             href="mailto:hi@danielmarqu.es"
             className="font-medium text-accent hover:text-accent/80"
           >
             hi@danielmarqu.es
-          </Link>
-          .
+          </Link>{" "}
+          and we will assist you.
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          4. Third-party checkout and mandatory rights
+          3. Statutory rights
         </h2>
         <p>
-          If you paid through a payment or distribution platform, their terms
-          and dispute tools may also apply. Nothing in this policy limits any{" "}
-          <strong>non-waivable rights</strong> you may have under consumer law
-          in your country (including where a statutory right to withdraw exists
-          and has not yet expired, if applicable).
+          Nothing in this policy limits any non-waivable rights you may have
+          under consumer protection law in your country. Where local law
+          provides a longer or unconditional refund or withdrawal right (for
+          example, the 14-day statutory withdrawal right in the EU/EEA/UK), that
+          right always applies.
         </p>
 
         <h2 className="mt-10 font-semibold text-2xl text-foreground">
-          5. Contact
+          4. Contact
         </h2>
         <p>
           Questions about this Refund Policy:{" "}
