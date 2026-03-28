@@ -19,6 +19,7 @@ import {
   XCircleIcon,
 } from "@phosphor-icons/react/dist/ssr"
 import Link from "next/link"
+import { LandingNav } from "@/components/landing-nav"
 import {
   Accordion,
   AccordionContent,
@@ -28,54 +29,6 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-
-function Nav() {
-  return (
-    <nav className="fixed top-0 right-0 left-0 z-50 border-border/60 border-b bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-7 items-center justify-center rounded-lg bg-foreground text-background">
-            <FileX size={15} weight="bold" />
-          </div>
-          <span className="font-semibold text-sm tracking-tight">
-            NoUploadPDF
-          </span>
-        </div>
-        <div className="flex items-center gap-6">
-          <Link
-            href="/#pricing"
-            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
-          >
-            Pricing
-          </Link>
-          <Link
-            href="/account"
-            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
-          >
-            My downloads
-          </Link>
-
-          <Link
-            href="https://nouploadpdf.featurebase.app"
-            target="_blank"
-            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
-          >
-            Feedback
-          </Link>
-          <Link
-            href="/#faq"
-            className="hidden text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
-          >
-            FAQ
-          </Link>
-          <Button asChild size="sm" className="h-8 px-3.5 text-xs">
-            <Link href="/checkout">Get lifetime access</Link>
-          </Button>
-        </div>
-      </div>
-    </nav>
-  )
-}
 
 function ValuePill({
   icon: Icon,
@@ -730,7 +683,7 @@ function Footer() {
 export default function Home() {
   return (
     <>
-      <Nav />
+      <LandingNav />
       <main>
         <Hero />
         <ProblemSection />

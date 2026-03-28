@@ -185,8 +185,14 @@ function DownloadGroupSection({ group }: { group: DownloadGroup }) {
   return (
     <div className="py-5">
       <div className="mb-4 flex items-center gap-2.5">
-        <PlatformIcon size={16} weight="fill" className="text-muted-foreground" />
-        <h3 className="font-semibold text-sm tracking-tight">{group.platform}</h3>
+        <PlatformIcon
+          size={16}
+          weight="fill"
+          className="text-muted-foreground"
+        />
+        <h3 className="font-semibold text-sm tracking-tight">
+          {group.platform}
+        </h3>
         {group.note ? (
           <span className="text-muted-foreground text-sm">{group.note}</span>
         ) : null}
@@ -374,13 +380,20 @@ function SignedOutPanel({
           <li className="flex items-start gap-2.5 text-muted-foreground">
             <span className="mt-0.5 font-bold text-foreground">·</span>
             <span>
-              <span className="font-medium text-foreground">No password required</span> — buy first, sign in later. Your checkout email is all you need.
+              <span className="font-medium text-foreground">
+                No password required
+              </span>{" "}
+              — buy first, sign in later. Your checkout email is all you need.
             </span>
           </li>
           <li className="flex items-start gap-2.5 text-muted-foreground">
             <span className="mt-0.5 font-bold text-foreground">·</span>
             <span>
-              <span className="font-medium text-foreground">License tied to email</span> — if your license does not appear, double-check the email used in Paddle checkout.
+              <span className="font-medium text-foreground">
+                License tied to email
+              </span>{" "}
+              — if your license does not appear, double-check the email used in
+              Paddle checkout.
             </span>
           </li>
         </ul>
@@ -534,7 +547,11 @@ function SignedOutPanel({
 }
 
 export default function AccountPage() {
-  const { data: session, isPending: isSessionPending } = useSession()
+  const {
+    data: session,
+    isPending: isSessionPending,
+    refetch: refetchSession,
+  } = useSession()
   const [accountData, setAccountData] = useState<AccountData | null>(null)
   const [accountError, setAccountError] = useState<string | null>(null)
   const [email, setEmail] = useState("")
@@ -543,6 +560,7 @@ export default function AccountPage() {
   const [isLoadingAccount, setIsLoadingAccount] = useState(false)
   const [isSendingCode, setIsSendingCode] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
+  const [signOutError, setSignOutError] = useState<string | null>(null)
   const [isVerifyingCode, setIsVerifyingCode] = useState(false)
   const [otp, setOtp] = useState("")
 
@@ -653,12 +671,24 @@ export default function AccountPage() {
 
   async function handleSignOut() {
     setIsSigningOut(true)
+    setSignOutError(null)
 
     try {
-      await authClient.signOut()
+      const { error } = await authClient.signOut()
+
+      if (error) {
+        setSignOutError(
+          typeof error.message === "string" && error.message.length > 0
+            ? error.message
+            : "We could not sign you out. Try again in a moment.",
+        )
+        return
+      }
+
       setAccountData(null)
       setHasSentCode(false)
       setOtp("")
+      await refetchSession()
     } finally {
       setIsSigningOut(false)
     }
@@ -681,6 +711,15 @@ export default function AccountPage() {
             </Link>
           </Button>
         </div>
+
+        {session && signOutError ? (
+          <div
+            role="alert"
+            className="mb-6 rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-destructive text-sm leading-relaxed"
+          >
+            {signOutError}
+          </div>
+        ) : null}
 
         {isSessionPending ? (
           <div className="flex min-h-[320px] items-center justify-center">

@@ -6,6 +6,40 @@ import { db, schema } from "@/db"
 import { getAuthConfig, getResendConfig } from "@/lib/env"
 
 const { baseUrl, secret } = getAuthConfig()
+
+/**
+ * Treat apex and www (and subdomains) as the same site so POST /sign-out passes
+ * origin checks when BETTER_AUTH_URL does not match the browser hostname exactly.
+ */
+function isRelatedHostname(a: string, b: string) {
+  if (a === b) return true
+  if (a === `www.${b}`) return true
+  if (b === `www.${a}`) return true
+  if (a.endsWith(`.${b}`)) return true
+  if (b.endsWith(`.${a}`)) return true
+  return false
+}
+
+function buildTrustedOrigins(request?: Request) {
+  const origins = new Set<string>([baseUrl])
+  if (!request) return [...origins]
+
+  const originHeader = request.headers.get("origin")
+  if (!originHeader) return [...origins]
+
+  try {
+    const originUrl = new URL(originHeader)
+    const baseUrlObj = new URL(baseUrl)
+    if (isRelatedHostname(originUrl.hostname, baseUrlObj.hostname)) {
+      origins.add(originHeader)
+    }
+  } catch {
+    // ignore invalid origin
+  }
+
+  return [...origins]
+}
+
 const resendConfig = getResendConfig()
 const resend = new Resend(resendConfig.apiKey)
 
@@ -48,7 +82,7 @@ function getOtpMessage(
 export const auth = betterAuth({
   secret,
   baseURL: baseUrl,
-  trustedOrigins: [baseUrl],
+  trustedOrigins: async (request) => buildTrustedOrigins(request),
   database: drizzleAdapter(db, {
     provider: "sqlite",
     schema,
