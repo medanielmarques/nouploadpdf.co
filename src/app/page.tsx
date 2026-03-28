@@ -2,6 +2,7 @@ import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 import {
   ArrowRightIcon,
   CheckCircle,
+  CheckCircleIcon,
   Clock,
   CloudSlash,
   Desktop,
@@ -15,6 +16,7 @@ import {
   Timer,
   UploadSimple,
   WifiSlash,
+  XCircleIcon,
 } from "@phosphor-icons/react/dist/ssr"
 import Link from "next/link"
 import {
@@ -573,41 +575,48 @@ function BeforeAfterSection() {
   return (
     <section className="border-border border-t py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="mx-auto max-w-sm text-center">
+        <div className="mx-auto max-w-md text-center">
           <h2 className="mb-12 font-bold text-2xl tracking-tight md:text-3xl">
-            No uploads. No waiting.
+            No uploads. No waiting. All local.
           </h2>
 
-          <div className="grid grid-cols-2 gap-8 text-center">
-            <div>
+          <div className="flex flex-col gap-8 text-left sm:flex-row">
+            <div className="mx-auto flex-1">
               <p className="mb-4 font-bold font-mono text-xs uppercase tracking-widest">
                 Before
               </p>
               <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-center justify-center gap-2">
-                  <p>❌</p> Upload files online{" "}
+                <li className="flex items-center justify-start gap-2">
+                  {/* CheckCircle2, XCircle  */}
+                  <XCircleIcon className="mt-0.5 size-5 shrink-0 text-destructive" />{" "}
+                  Upload files online{" "}
                 </li>
-                <li className="flex items-center justify-center gap-2">
-                  <p>❌</p> Wait for processing
+                <li className="flex items-center justify-start gap-2">
+                  <XCircleIcon className="mt-0.5 size-5 shrink-0 text-destructive" />{" "}
+                  Wait for processing
                 </li>
-                <li className="flex items-center justify-center gap-2">
-                  <p>❌</p> Monthly subscription
+                <li className="flex items-center justify-start gap-2">
+                  <XCircleIcon className="mt-0.5 size-5 shrink-0 text-destructive" />{" "}
+                  Monthly subscription
                 </li>
               </ul>
             </div>
-            <div>
+            <div className="mx-auto flex-1">
               <p className="mb-4 font-bold font-mono text-accent text-xs uppercase tracking-widest">
                 After
               </p>
               <ul className="space-y-3 text-sm">
-                <li className="flex items-center justify-center gap-2">
-                  <p>✅</p> Runs locally
+                <li className="flex items-center justify-start gap-2">
+                  <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-green-500" />{" "}
+                  Runs locally
                 </li>
-                <li className="flex items-center justify-center gap-2">
-                  <p>✅</p> Instant processing
+                <li className="flex items-center justify-start gap-2">
+                  <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-green-500" />{" "}
+                  Instant processing
                 </li>
-                <li className="flex items-center justify-center gap-2">
-                  <p>✅</p> One-time payment
+                <li className="flex items-center justify-start gap-2">
+                  <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-green-500" />{" "}
+                  One-time payment
                 </li>
               </ul>
             </div>
