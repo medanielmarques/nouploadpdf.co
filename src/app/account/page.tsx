@@ -179,32 +179,24 @@ function DashboardActions({
   )
 }
 
-function DownloadGroupCard({ group }: { group: DownloadGroup }) {
+function DownloadGroupSection({ group }: { group: DownloadGroup }) {
   const PlatformIcon = getPlatformIcon(group.platform)
 
   return (
-    <section className="rounded-2xl border border-border bg-white p-5 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
-      <div className="mb-4 flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-xl bg-accent/8 text-accent">
-          <PlatformIcon size={20} weight="fill" />
-        </div>
-        <div>
-          <h3 className="font-semibold text-lg tracking-tight">
-            {group.platform}
-          </h3>
-          {group.note ? (
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {group.note}
-            </p>
-          ) : null}
-        </div>
+    <div className="py-5">
+      <div className="mb-4 flex items-center gap-2.5">
+        <PlatformIcon size={16} weight="fill" className="text-muted-foreground" />
+        <h3 className="font-semibold text-sm tracking-tight">{group.platform}</h3>
+        {group.note ? (
+          <span className="text-muted-foreground text-sm">{group.note}</span>
+        ) : null}
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {group.items.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col gap-3 rounded-xl border border-border bg-background px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <div>
               <p className="font-medium text-sm">{item.label}</p>
@@ -216,10 +208,10 @@ function DownloadGroupCard({ group }: { group: DownloadGroup }) {
             {item.href ? (
               <Button
                 asChild
-                className="h-10 gap-2 bg-accent px-4 text-accent-foreground text-sm hover:bg-accent/90"
+                className="h-9 gap-2 bg-accent px-4 text-accent-foreground text-sm hover:bg-accent/90"
               >
                 <Link href={item.href} target="_blank">
-                  <DownloadSimple size={16} weight="bold" />
+                  <DownloadSimple size={15} weight="bold" />
                   Download
                 </Link>
               </Button>
@@ -227,16 +219,16 @@ function DownloadGroupCard({ group }: { group: DownloadGroup }) {
               <Button
                 type="button"
                 disabled
-                className="h-10 gap-2 bg-accent px-4 text-accent-foreground text-sm"
+                className="h-9 gap-2 bg-accent px-4 text-accent-foreground text-sm"
               >
-                <DownloadSimple size={16} weight="bold" />
+                <DownloadSimple size={15} weight="bold" />
                 Coming soon
               </Button>
             )}
           </div>
         ))}
       </div>
-    </section>
+    </div>
   )
 }
 
@@ -254,8 +246,8 @@ function EmptyAccessState({
   onSignOut: () => Promise<void>
 }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
-      <section className="rounded-2xl border border-border bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)] md:p-8">
+    <div className="space-y-10">
+      <div>
         <Badge
           variant="outline"
           className="mb-5 gap-1.5 border-accent/25 bg-accent/5 px-3 font-mono text-[11px] text-accent"
@@ -315,21 +307,21 @@ function EmptyAccessState({
             Sign out
           </Button>
         </div>
-      </section>
+      </div>
 
-      <section className="rounded-2xl border border-border bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)] md:p-8">
+      <div className="border-border border-t pt-8">
         <p className="mb-3 font-bold font-mono text-accent text-xs uppercase tracking-widest">
           Access works by email
         </p>
         <h2 className="mb-3 font-bold text-2xl tracking-tight">
           Bought with another email?
         </h2>
-        <p className="text-muted-foreground text-sm leading-relaxed">
+        <p className="max-w-md text-muted-foreground text-sm leading-relaxed">
           Sign out and log in with the same email used during Paddle checkout.
           That email is the source of truth for showing license keys, downloads,
           and billing.
         </p>
-      </section>
+      </div>
     </div>
   )
 }
@@ -360,8 +352,8 @@ function SignedOutPanel({
   otp: string
 }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
-      <section className="rounded-2xl border border-border bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)] md:p-8">
+    <div className="space-y-10">
+      <div>
         <Badge
           variant="outline"
           className="mb-5 gap-1.5 border-accent/25 bg-accent/5 px-3 font-mono text-[11px] text-accent"
@@ -378,25 +370,23 @@ function SignedOutPanel({
           so you can view your license key, billing, and download links.
         </p>
 
-        <div className="mt-8 space-y-3">
-          <div className="rounded-xl border border-border bg-background px-4 py-4">
-            <p className="font-medium text-sm">No password required</p>
-            <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
-              Buy first, sign in later. Your checkout email is all you need.
-            </p>
-          </div>
+        <ul className="mt-6 space-y-3 text-sm">
+          <li className="flex items-start gap-2.5 text-muted-foreground">
+            <span className="mt-0.5 font-bold text-foreground">·</span>
+            <span>
+              <span className="font-medium text-foreground">No password required</span> — buy first, sign in later. Your checkout email is all you need.
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5 text-muted-foreground">
+            <span className="mt-0.5 font-bold text-foreground">·</span>
+            <span>
+              <span className="font-medium text-foreground">License tied to email</span> — if your license does not appear, double-check the email used in Paddle checkout.
+            </span>
+          </li>
+        </ul>
+      </div>
 
-          <div className="rounded-xl border border-border bg-background px-4 py-4">
-            <p className="font-medium text-sm">License tied to email</p>
-            <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
-              If your license does not appear, double-check the email used in
-              Paddle checkout.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="rounded-2xl border border-border bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)] md:p-8">
+      <div className="border-border border-t pt-8">
         <div className="mb-6">
           <p className="mb-2 font-bold font-mono text-accent text-xs uppercase tracking-widest">
             Account access
@@ -406,126 +396,128 @@ function SignedOutPanel({
           </h2>
         </div>
 
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="account-email">Email address</FieldLabel>
-            <Input
-              id="account-email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => onEmailChange(event.target.value)}
-              className="h-11 rounded-lg bg-background px-3 text-sm"
-              placeholder="you@example.com"
-            />
-            <FieldDescription>
-              Use the exact email you entered during checkout.
-            </FieldDescription>
-          </Field>
-
-          {hasSentCode ? (
+        <div className="max-w-sm">
+          <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="account-otp">Verification code</FieldLabel>
-              <InputOTP
-                id="account-otp"
-                maxLength={6}
-                pattern={REGEXP_ONLY_DIGITS}
-                value={otp}
-                onChange={onOtpChange}
-                containerClassName="justify-start"
-              >
-                <InputOTPGroup className="gap-2">
-                  <InputOTPSlot
-                    index={0}
-                    className="rounded-lg border text-sm"
-                  />
-                  <InputOTPSlot
-                    index={1}
-                    className="rounded-lg border text-sm"
-                  />
-                  <InputOTPSlot
-                    index={2}
-                    className="rounded-lg border text-sm"
-                  />
-                  <InputOTPSlot
-                    index={3}
-                    className="rounded-lg border text-sm"
-                  />
-                  <InputOTPSlot
-                    index={4}
-                    className="rounded-lg border text-sm"
-                  />
-                  <InputOTPSlot
-                    index={5}
-                    className="rounded-lg border text-sm"
-                  />
-                </InputOTPGroup>
-              </InputOTP>
+              <FieldLabel htmlFor="account-email">Email address</FieldLabel>
+              <Input
+                id="account-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => onEmailChange(event.target.value)}
+                className="h-11 rounded-lg bg-background px-3 text-sm"
+                placeholder="you@example.com"
+              />
               <FieldDescription>
-                We sent a 6-digit code to {email}.
+                Use the exact email you entered during checkout.
               </FieldDescription>
             </Field>
-          ) : null}
 
-          <FieldError>{formError}</FieldError>
-        </FieldGroup>
+            {hasSentCode ? (
+              <Field>
+                <FieldLabel htmlFor="account-otp">Verification code</FieldLabel>
+                <InputOTP
+                  id="account-otp"
+                  maxLength={6}
+                  pattern={REGEXP_ONLY_DIGITS}
+                  value={otp}
+                  onChange={onOtpChange}
+                  containerClassName="justify-start"
+                >
+                  <InputOTPGroup className="gap-2">
+                    <InputOTPSlot
+                      index={0}
+                      className="rounded-lg border text-sm"
+                    />
+                    <InputOTPSlot
+                      index={1}
+                      className="rounded-lg border text-sm"
+                    />
+                    <InputOTPSlot
+                      index={2}
+                      className="rounded-lg border text-sm"
+                    />
+                    <InputOTPSlot
+                      index={3}
+                      className="rounded-lg border text-sm"
+                    />
+                    <InputOTPSlot
+                      index={4}
+                      className="rounded-lg border text-sm"
+                    />
+                    <InputOTPSlot
+                      index={5}
+                      className="rounded-lg border text-sm"
+                    />
+                  </InputOTPGroup>
+                </InputOTP>
+                <FieldDescription>
+                  We sent a 6-digit code to {email}.
+                </FieldDescription>
+              </Field>
+            ) : null}
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          {hasSentCode ? (
-            <>
+            <FieldError>{formError}</FieldError>
+          </FieldGroup>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {hasSentCode ? (
+              <>
+                <Button
+                  type="button"
+                  className="h-11 gap-2 bg-accent px-5 text-accent-foreground text-sm hover:bg-accent/90"
+                  disabled={otp.length !== 6 || isVerifyingCode}
+                  onClick={() => void onVerifyCode()}
+                >
+                  {isVerifyingCode ? (
+                    <SpinnerGap size={16} className="animate-spin" />
+                  ) : (
+                    <EnvelopeSimple size={16} weight="bold" />
+                  )}
+                  Verify and sign in
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 gap-2 px-5 text-sm"
+                  disabled={isSendingCode}
+                  onClick={() => void onSendCode()}
+                >
+                  {isSendingCode ? (
+                    <SpinnerGap size={16} className="animate-spin" />
+                  ) : (
+                    <ArrowClockwise size={16} weight="bold" />
+                  )}
+                  Resend code
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="h-11 px-2 text-sm"
+                  onClick={onReset}
+                >
+                  Use a different email
+                </Button>
+              </>
+            ) : (
               <Button
                 type="button"
                 className="h-11 gap-2 bg-accent px-5 text-accent-foreground text-sm hover:bg-accent/90"
-                disabled={otp.length !== 6 || isVerifyingCode}
-                onClick={() => void onVerifyCode()}
-              >
-                {isVerifyingCode ? (
-                  <SpinnerGap size={16} className="animate-spin" />
-                ) : (
-                  <EnvelopeSimple size={16} weight="bold" />
-                )}
-                Verify and sign in
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                className="h-11 gap-2 px-5 text-sm"
                 disabled={isSendingCode}
                 onClick={() => void onSendCode()}
               >
                 {isSendingCode ? (
                   <SpinnerGap size={16} className="animate-spin" />
                 ) : (
-                  <ArrowClockwise size={16} weight="bold" />
+                  <EnvelopeSimple size={16} weight="bold" />
                 )}
-                Resend code
+                Send sign-in code
               </Button>
-
-              <Button
-                type="button"
-                variant="ghost"
-                className="h-11 px-2 text-sm"
-                onClick={onReset}
-              >
-                Use a different email
-              </Button>
-            </>
-          ) : (
-            <Button
-              type="button"
-              className="h-11 gap-2 bg-accent px-5 text-accent-foreground text-sm hover:bg-accent/90"
-              disabled={isSendingCode}
-              onClick={() => void onSendCode()}
-            >
-              {isSendingCode ? (
-                <SpinnerGap size={16} className="animate-spin" />
-              ) : (
-                <EnvelopeSimple size={16} weight="bold" />
-              )}
-              Send sign-in code
-            </Button>
-          )}
+            )}
+          </div>
         </div>
 
         <div className="mt-8 border-border border-t pt-6">
@@ -536,7 +528,7 @@ function SignedOutPanel({
             </Link>
           </Button>
         </div>
-      </section>
+      </div>
     </div>
   )
 }
@@ -691,7 +683,7 @@ export default function AccountPage() {
         </div>
 
         {isSessionPending ? (
-          <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-border bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
+          <div className="flex min-h-[320px] items-center justify-center">
             <div className="flex items-center gap-2 text-muted-foreground text-sm">
               <SpinnerGap size={16} className="animate-spin" />
               Checking your session...
@@ -712,14 +704,14 @@ export default function AccountPage() {
             otp={otp}
           />
         ) : isLoadingAccount && !accountData ? (
-          <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-border bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
+          <div className="flex min-h-[320px] items-center justify-center">
             <div className="flex items-center gap-2 text-muted-foreground text-sm">
               <SpinnerGap size={16} className="animate-spin" />
               Loading your licenses and downloads...
             </div>
           </div>
         ) : accountError ? (
-          <div className="rounded-2xl border border-destructive/20 bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
+          <div>
             <p className="font-medium text-sm">
               We hit a snag loading your account.
             </p>
@@ -761,83 +753,74 @@ export default function AccountPage() {
             onSignOut={handleSignOut}
           />
         ) : (
-          <div className="space-y-8">
-            <section className="rounded-2xl border border-border bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)] md:p-8">
-              <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <Badge
-                    variant="outline"
-                    className="mb-4 gap-1.5 border-accent/25 bg-accent/5 px-3 font-mono text-[11px] text-accent"
-                  >
-                    <Key size={12} weight="bold" />
-                    Account access
-                  </Badge>
-                  <h1 className="font-bold text-3xl tracking-tight md:text-4xl">
-                    Your license and downloads
-                  </h1>
-                  <p className="mt-3 max-w-2xl text-base text-muted-foreground leading-relaxed">
-                    Signed in as{" "}
-                    <span className="font-medium text-foreground">
-                      {accountData.email}
-                    </span>
-                    .
-                    {accountData.downloads.version
-                      ? ` Current version: ${accountData.downloads.version}.`
-                      : " Download links appear below as they are configured."}
-                  </p>
-                </div>
-
-                <DashboardActions
-                  canOpenBilling={Boolean(accountData.billingCustomerId)}
-                  isSigningOut={isSigningOut}
-                  onSignOut={handleSignOut}
-                />
-              </div>
-            </section>
-
-            <section className="space-y-4">
-              {accountData.licenses.map((license) => (
-                <div
-                  key={license.id}
-                  className="rounded-2xl border border-border bg-white p-5 shadow-[0_2px_20px_rgba(0,0,0,0.06)]"
+          <div className="space-y-10">
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Badge
+                  variant="outline"
+                  className="mb-4 gap-1.5 border-accent/25 bg-accent/5 px-3 font-mono text-[11px] text-accent"
                 >
-                  <div className="min-w-0">
-                    <p className="mb-2 font-bold font-mono text-accent text-xs uppercase tracking-widest">
-                      License key
-                    </p>
-                    <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-background py-2 pr-2 pl-4">
+                  <Key size={12} weight="bold" />
+                  Account access
+                </Badge>
+                <h1 className="font-bold text-3xl tracking-tight md:text-4xl">
+                  Your license and downloads
+                </h1>
+                <p className="mt-3 max-w-2xl text-base text-muted-foreground leading-relaxed">
+                  Signed in as{" "}
+                  <span className="font-medium text-foreground">
+                    {accountData.email}
+                  </span>
+                  .
+                  {accountData.downloads.version
+                    ? ` Current version: ${accountData.downloads.version}.`
+                    : " Download links appear below as they are configured."}
+                </p>
+              </div>
+
+              <DashboardActions
+                canOpenBilling={Boolean(accountData.billingCustomerId)}
+                isSigningOut={isSigningOut}
+                onSignOut={handleSignOut}
+              />
+            </div>
+
+            <div className="border-border border-t pt-8">
+              <p className="mb-4 font-bold font-mono text-accent text-xs uppercase tracking-widest">
+                License key
+              </p>
+              <div className="space-y-5">
+                {accountData.licenses.map((license) => (
+                  <div key={license.id} className="min-w-0">
+                    <div className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/40 py-2 pr-2 pl-4">
                       <p className="min-w-0 flex-1 overflow-x-auto font-mono text-sm leading-relaxed">
                         {license.licenseKey}
                       </p>
                       <CopyLicenseButton licenseKey={license.licenseKey} />
                     </div>
-                    <p className="mt-3 text-muted-foreground text-sm">
+                    <p className="mt-2 text-muted-foreground text-xs">
                       Purchased on{" "}
                       {DATE_FORMATTER.format(new Date(license.createdAt))}
                     </p>
                   </div>
-                </div>
-              ))}
-            </section>
-
-            <section>
-              <div className="mb-5 flex items-center justify-between gap-3">
-                <div>
-                  <p className="mb-2 font-bold font-mono text-accent text-xs uppercase tracking-widest">
-                    Downloads
-                  </p>
-                  <h2 className="font-bold text-2xl tracking-tight">
-                    Pick your operating system
-                  </h2>
-                </div>
-              </div>
-
-              <div className="grid gap-4">
-                {accountData.downloads.groups.map((group) => (
-                  <DownloadGroupCard key={group.platform} group={group} />
                 ))}
               </div>
-            </section>
+            </div>
+
+            <div className="border-border border-t pt-8">
+              <p className="mb-2 font-bold font-mono text-accent text-xs uppercase tracking-widest">
+                Downloads
+              </p>
+              <h2 className="mb-1 font-bold text-2xl tracking-tight">
+                Pick your operating system
+              </h2>
+
+              <div className="divide-y divide-border">
+                {accountData.downloads.groups.map((group) => (
+                  <DownloadGroupSection key={group.platform} group={group} />
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </div>
