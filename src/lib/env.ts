@@ -49,10 +49,26 @@ export function getAuthConfig() {
   }
 }
 
+const DEFAULT_LOCAL_DATABASE_URL = "file:./sqlite.db"
+
 export function getTursoConfig() {
+  const explicitUrl = getOptionalEnv("TURSO_DATABASE_URL")
+  const isDevelopment = process.env.NODE_ENV === "development"
+
+  const url = explicitUrl ?? (isDevelopment ? DEFAULT_LOCAL_DATABASE_URL : null)
+
+  if (!url) {
+    throw new Error(`Missing required environment variable: TURSO_DATABASE_URL`)
+  }
+
+  const isFileUrl = url.startsWith("file:")
+  const authToken = isFileUrl
+    ? undefined
+    : (getOptionalEnv("TURSO_AUTH_TOKEN") ?? undefined)
+
   return {
-    authToken: getOptionalEnv("TURSO_AUTH_TOKEN") ?? undefined,
-    url: getRequiredEnv("TURSO_DATABASE_URL"),
+    authToken,
+    url,
   }
 }
 

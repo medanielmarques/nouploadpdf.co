@@ -3,8 +3,8 @@ import { drizzle } from "drizzle-orm/libsql"
 import * as schema from "@/db/schema"
 import { getTursoConfig } from "@/lib/env"
 
-const turso = createClient(getTursoConfig())
+const libsql = createClient(getTursoConfig())
 
-const db = drizzle(turso, { schema })
+const db = drizzle(libsql, { schema })
 
-export { db, schema, turso }
+export { db, libsql, schema }

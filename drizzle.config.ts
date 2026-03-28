@@ -6,9 +6,7 @@ export default {
   out: "./drizzle",
   dialect: "turso",
   dbCredentials: {
-    url:
-      process.env.TURSO_DATABASE_URL ??
-      "libsql://placeholder-database.turso.io",
+    url: process.env.TURSO_DATABASE_URL ?? "file:./sqlite.db",
     authToken: process.env.TURSO_AUTH_TOKEN,
   },
 } satisfies Config
